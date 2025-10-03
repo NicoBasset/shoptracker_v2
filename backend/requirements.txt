@@ -1,0 +1,9 @@
+Flask>=3.0.0
+Flask-Cors>=4.0.0
+SQLAlchemy>=2.0.0
+passlib[bcrypt]>=1.7.4
+PyJWT>=2.8.0
+reportlab>=4.0.9
+cloud-sql-python-connector[pg8000]>=1.8.0
+psycopg2-binary>=2.9.9
+gunicorn>=21.2

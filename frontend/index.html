@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopTracker — GCP Opción B</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f7fb;margin:0;padding:40px}
+    .card{max-width:720px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:24px}
+    .row{display:flex;gap:8px;margin:12px 0}
+    input,button{padding:10px;border-radius:10px;border:1px solid #ddd}
+    button{cursor:pointer;background:#667eea;color:#fff;border-color:#667eea}
+    pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:10px;overflow:auto}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🛒 ShopTracker (Plantilla GCP Opción B)</h2>
+    <p>Esta es una plantilla mínima con <strong>rewrite /api</strong> y backend listo para <strong>Cloud Run + Cloud SQL</strong>.</p>
+    <div class="row">
+      <button id="btnHealth">Probar API /api/health</button>
+      <button id="btnSample">Probar API /api/sample</button>
+    </div>
+    <pre id="out">Haz clic en un botón para probar la API…</pre>
+  </div>
+  <script>
+    window.APP_CONFIG = { API_BASE: "/api" };
+    const out = document.getElementById('out');
+    function log(o){ out.textContent = typeof o === 'string' ? o : JSON.stringify(o,null,2); }
+    document.getElementById('btnHealth').onclick = async ()=>{
+      log('Llamando /api/health ...');
+      try{
+        const r = await fetch(window.APP_CONFIG.API_BASE + '/health');
+        log(await r.json());
+      }catch(e){ log('Error: '+e); }
+    };
+    document.getElementById('btnSample').onclick = async ()=>{
+      log('Llamando /api/sample ...');
+      try{
+        const r = await fetch(window.APP_CONFIG.API_BASE + '/sample');
+        log(await r.json());
+      }catch(e){ log('Error: '+e); }
+    };
+  </script>
+</body>
+</html>
